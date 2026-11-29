@@ -107,17 +107,17 @@ tasosta <- function(df) {
   df
 }
 
-# Kansantalouden tilinpito (ntp/132h): valmis volyymin vuosimuutos alkuperäisestä
-# sarjasta sekä käypähintainen taso (M€)
+# Kansantalouden tilinpito (ntp/132h): kausitasoitetun ja työpäiväkorjatun
+# sarjan volyymin muutos vuodentakaisesta sekä sen taso (M€, viitevuosi 2015)
 ntp_sarjat <- function(taloustoimet) {
   d <- px_hae("ntp/132h.px", list(
     taloustoimi_1_20180101 = taloustoimet,
-    contentscode = c("tasmcp", "vol_vv_tasmvv2015")))
+    contentscode = c("kausitvv2015", "vol_vv_kausitvv2015")))
   d <- d[d$timeperiod_q >= ALKU, ]
   lapply(setNames(taloustoimet, taloustoimet), function(tt) {
     x <- d[d$taloustoimi_1_20180101 == tt, ]
-    taso <- x[x$contentscode == "tasmcp", ]
-    muut <- x[x$contentscode == "vol_vv_tasmvv2015", ]
+    taso <- x[x$contentscode == "kausitvv2015", ]
+    muut <- x[x$contentscode == "vol_vv_kausitvv2015", ]
     data.frame(neljannes = taso$timeperiod_q, arvo = taso$arvo,
                muutos = muut$arvo[match(taso$timeperiod_q, muut$timeperiod_q)])
   })
@@ -312,7 +312,7 @@ r <- function(aihe, sarja, df, lahde, yksikko, menetelma = "Neljännes / sama ne
 }
 RAKA <- "Investointi jaettu tasan rakennusajan neljänneksille (ajoitus uutisista tai oletuksista); neljännes / sama neljännes vuotta aiemmin"
 RAKA_KANTA <- "Rakennusvaiheessa olevat hankkeet neljänneksellä (ajoitus uutisista tai oletuksista); neljännes / sama neljännes vuotta aiemmin"
-VOL <- "Volyymin muutos, alkuperäinen sarja (Tilastokeskus)"
+VOL <- "Volyymin muutos vuodentakaisesta, kausitasoitettu ja työpäiväkorjattu sarja (Tilastokeskus)"
 
 rivit <- list(
   # --- Asuntorakentaminen
@@ -329,7 +329,7 @@ rivit <- list(
   r("Asuntorakentaminen", "Uudisrakentamisen volyymi-indeksi", urvi_sarja(URVI, "01"),
     paste(TK, "raku/156g"), "indeksi 2020=100", "Neljänneksen keskiarvo / sama neljännes vuotta aiemmin"),
   r("Asuntorakentaminen", "Investoinnit asuinrakennuksiin", NTP$P51KN111,
-    paste(TK, "ntp/132h"), "M€ (käypä)", VOL),
+    paste(TK, "ntp/132h"), "M€ (viitevuosi 2015, kausitasoitettu)", VOL),
 
   # --- Käytettyjen asuntojen kauppa
   r("Käytettyjen asuntojen kauppa", "Kaupat (välittäjät): koko maa", ashi_lkm("ksu", "SSS"),
@@ -367,11 +367,11 @@ rivit <- list(
   r("Muu talorakentaminen", "Uudisrakentamisen volyymi-indeksi", urvi_sarja(URVI, "02T19"),
     paste(TK, "raku/156g"), "indeksi 2020=100", "Neljänneksen keskiarvo / sama neljännes vuotta aiemmin"),
   r("Muu talorakentaminen", "Investoinnit muihin talorakennuksiin", NTP$P51KN1121,
-    paste(TK, "ntp/132h"), "M€ (käypä)", VOL),
+    paste(TK, "ntp/132h"), "M€ (viitevuosi 2015, kausitasoitettu)", VOL),
 
   # --- Maa- ja vesirakentaminen
   r("Maa- ja vesirakentaminen", "Maa- ja vesirakennusinvestoinnit", NTP$P51KN1122_N1123,
-    paste(TK, "ntp/132h"), "M€ (käypä)", VOL),
+    paste(TK, "ntp/132h"), "M€ (viitevuosi 2015, kausitasoitettu)", VOL),
   r("Maa- ja vesirakentaminen", "Liikevaihto (TOL 42)", rlv_sarja(RLV, "F42", "lv"),
     paste(TK, "rlv/14m1"), "indeksi 2021=100", "Alkuperäisen sarjan vuosimuutos (Tilastokeskus)"),
   r("Maa- ja vesirakentaminen", "Myynnin määrä (TOL 42)", rlv_sarja(RLV, "F42", "mi"),
@@ -411,25 +411,25 @@ rivit <- list(
 
   # --- T&K-investoinnit
   r("T&K-investoinnit", "Henkiset omaisuustuotteet (T&K, ohjelmistot)", NTP$P51KN115_N117,
-    paste(TK, "ntp/132h"), "M€ (käypä)", VOL),
+    paste(TK, "ntp/132h"), "M€ (viitevuosi 2015, kausitasoitettu)", VOL),
 
   # --- Investoinnit yhteensä
   r("Investoinnit yhteensä", "Kiinteän pääoman bruttomuodostus", NTP$P51K,
-    paste(TK, "ntp/132h"), "M€ (käypä)", VOL),
+    paste(TK, "ntp/132h"), "M€ (viitevuosi 2015, kausitasoitettu)", VOL),
   r("Investoinnit yhteensä", "Yksityiset investoinnit", NTP$P51KXS13,
-    paste(TK, "ntp/132h"), "M€ (käypä)", VOL),
+    paste(TK, "ntp/132h"), "M€ (viitevuosi 2015, kausitasoitettu)", VOL),
   r("Investoinnit yhteensä", "Julkiset investoinnit", NTP$P51KS13,
-    paste(TK, "ntp/132h"), "M€ (käypä)", VOL),
+    paste(TK, "ntp/132h"), "M€ (viitevuosi 2015, kausitasoitettu)", VOL),
   r("Investoinnit yhteensä", "Asuinrakennukset", NTP$P51KN111,
-    paste(TK, "ntp/132h"), "M€ (käypä)", VOL),
+    paste(TK, "ntp/132h"), "M€ (viitevuosi 2015, kausitasoitettu)", VOL),
   r("Investoinnit yhteensä", "Muut talorakennukset", NTP$P51KN1121,
-    paste(TK, "ntp/132h"), "M€ (käypä)", VOL),
+    paste(TK, "ntp/132h"), "M€ (viitevuosi 2015, kausitasoitettu)", VOL),
   r("Investoinnit yhteensä", "Maa- ja vesirakennukset", NTP$P51KN1122_N1123,
-    paste(TK, "ntp/132h"), "M€ (käypä)", VOL),
+    paste(TK, "ntp/132h"), "M€ (viitevuosi 2015, kausitasoitettu)", VOL),
   r("Investoinnit yhteensä", "Koneet, laitteet ja kuljetusvälineet", NTP$P51KN113_N114,
-    paste(TK, "ntp/132h"), "M€ (käypä)", VOL),
+    paste(TK, "ntp/132h"), "M€ (viitevuosi 2015, kausitasoitettu)", VOL),
   r("Investoinnit yhteensä", "Henkiset omaisuustuotteet", NTP$P51KN115_N117,
-    paste(TK, "ntp/132h"), "M€ (käypä)", VOL)
+    paste(TK, "ntp/132h"), "M€ (viitevuosi 2015, kausitasoitettu)", VOL)
 )
 
 # T&K-menot (tkke) ovat vain vuositasolla, joten T&K-heatmapiin lisätään

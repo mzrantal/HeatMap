@@ -147,9 +147,11 @@ shiny::runApp("app")         # paketit shiny, bslib, ggplot2
 
 ## Huomioita
 
-- Kansantalouden tilinpidon sarjoissa (investoinnit) ja rakentamisen
-  liikevaihtokuvaajassa käytetään Tilastokeskuksen julkaisemaa vuosimuutosta
-  (volyymi, alkuperäinen sarja). Muissa sarjoissa vuosimuutos lasketaan tasoista.
+- Kansantalouden tilinpidon sarjoissa (investoinnit) käytetään Tilastokeskuksen
+  julkaisemaa kausitasoitetun ja työpäiväkorjatun sarjan volyymin muutosta
+  vuodentakaisesta; tasona on saman sarjan volyymi (M€, viitevuosi 2015).
+  Rakentamisen liikevaihtokuvaajassa käytetään julkaistua vuosimuutosta
+  (alkuperäinen sarja). Muissa sarjoissa vuosimuutos lasketaan tasoista.
 - Kuukausisarjoista muodostetaan neljännekset summaamalla määrät ja laskemalla
   indekseille keskiarvo. Mukaan otetaan vain täydet neljännekset.
 - Varainsiirtoverotietoihin perustuvat kauppamäärät alkavat vuodesta 2025, joten
